@@ -28,7 +28,7 @@ To make a category, you will need to:
 # Annotations
 | Annotation | Description | Required |
 | -----------| ----------- | -------- |
-| @ConfigName | Holds the name of a config entry. | <ul><li>- [X]</li></ul> |
+| @ConfigName | Holds the name of a config entry. | <ul><li>- [x]</li></ul> |
 
 # Multiplayer Syncing
 Just add `@MultiplayerSynced` to the field or categories you want synced with the server.
