@@ -27,7 +27,7 @@ To make a category, you will need to:
 
 # Annotations
 | Annotation | Description | Required |
-| -----------| ----------- | -------- |
+| -----------| ----------- | :------: |
 | @ConfigName | Holds the name of a config entry. | <ul><li>- [x] </li></ul> |
 
 # Multiplayer Syncing
