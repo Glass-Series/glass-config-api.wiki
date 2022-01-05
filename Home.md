@@ -1,4 +1,4 @@
-Welcome to the glass-config-api wiki!
+Welcome to the Glass Config API wiki!
 
 [Adding GCAPI to your project](Adding)
 
