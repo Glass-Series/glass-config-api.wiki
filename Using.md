@@ -28,7 +28,12 @@ To make a category, you will need to:
 # Annotations
 | Annotation | Description | Required |
 | -----------| ----------- | :------: |
+| @GConfig | Used by GCAPI to find your mod configs in a class. | <ul><li>- [x] </li></ul> |
 | @ConfigName | Holds the name of a config entry. | <ul><li>- [x] </li></ul> |
+| @ConfigCategory | Holds the name of a config category, and indicates to the parser that it's a category. | <ul><li>- [x] (categories)</li></ul> |
+| @MultiplayerSynced | Indicates to the parser that the field or category should be set to server-side values when joining a server. | <ul><li>- [ ] </li></ul> |
+| @Description | Holds the description of a config entry. Shown underneath the value in grey. | <ul><li>- [ ] </li></ul> |
+| @MaxLength | Tells the parser the maximum length of a config entry. Default is 32. | <ul><li>- [ ] </li></ul> |
 
 # Multiplayer Syncing
 Just add `@MultiplayerSynced` to the field or categories you want synced with the server.
