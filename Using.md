@@ -6,24 +6,24 @@
 
 # Quick Usage
 
-- Create an empty non-static class somewhere in your project. We will be using this later.
-- Create an instantiated `public static final` field for your first config screen and annotate it with `@GConfig`, make sure the field's type is the class you just created. Do not put it inside your newly made class. (e.g. `public static final ExampleConfigClass config = new ExampleConfigClass()`)
-- Fill out the required `value` and `visibleName` parameters on the [annotation](#Annotations). Value is the name of your config file. (e.g. `@GConfig(value = "config", visibleName = "My Config GUI")`)
-- Go into your `fabric.mod.json` and add the snippet below inside your `entrypoints` section:
+1. Create an empty non-static class somewhere in your project. We will be using this later.
+2. Create an instantiated `public static final` field for your first config screen and annotate it with `@GConfig`, make sure the field's type is the class you just created. **Do not** put it inside your newly made class. (e.g. `public static final ExampleConfigClass config = new ExampleConfigClass()`)
+3. Fill out the required `value` and `visibleName` parameters on the [annotation](#Annotations). Value is the name of your config file. (e.g. `@GConfig(value = "config", visibleName = "My Config GUI")`)
+4. Go into your `fabric.mod.json` and add the snippet below inside your `entrypoints` section:
 ```
 "gcapi": [
   "<path.to.the.class.containing.the.field.here>"
 ]
 ```
-- Now let's go back to the empty class you made earlier.
-- Create some fields with the type you want ([Valid Types](Types.md)) and annotate them with `@ConfigName`, filling out the value parameter with what you'd like the user to see your option called in the config GUI. (e.g. `@ConfigName("My Config Field") public String myField = ""`)
-- Done! You can use the field in your code, GCAPI will handle loading and syncing logic for you.
+5. Now let's go back to the empty class you made earlier.
+6. Create some fields with the type you want ([Valid Types](Types.md)) and annotate them with `@ConfigName`, filling out the value parameter with what you'd like the user to see your option called in the config GUI. (e.g. `@ConfigName("My Config Field") public String myField = ""`)
+7. Done! You can use the field in your code, GCAPI will handle loading and syncing logic for you.
 
 # Categories
 To make a category, you will need to:
-- Create a class that will represent your category and fill it with fields like normal, including the required [annotations](#Annotations).
-- In the class where you want the category, add a `@ConfigCategory` annotation, and fill out the required value parameter.
-- Done! You can have categories inside of categories if you so wish too.
+1. Create a class that will represent your category and fill it with fields like normal, including the required [annotations](#Annotations).
+2. In the class where you want the category, add a `@ConfigCategory` annotation, and fill out the required value parameter.
+3. Done! You can have categories inside of categories if you so wish to.
 
 # Annotations
 | Annotation | Description | Required |
@@ -40,3 +40,9 @@ Just add `@MultiplayerSynced` to the field or categories you want synced with th
 
 # Multiple Config Pages
 Just add another `@GConfig` field, and if it's in a different class from the first one, add it's class to the `entrypoints` section in `fabric.mod.json` too.
+
+# IMPORTANT NOTES
+
+- Do not modify contents of your config fields during runtime. They will get reset once the user closes the game or reopens the config GUI. There is a way to do this, but it's convoluted, so a proper way to do this is coming in a later update. This is pretty high on my list, and may come as soon as 1.1.0.
+- The config.json files are not sanitised or checked. This will be fixed in a later update once I figure out a good way to handle it. This is low on my list.
+- Servers are able to send whatever configs they want, so long as the config field on the client is MP syncable. The server doesn't even need to have the mod installed. This would require mixining into GCAPI's config export code to do so, though. I'm not sure if I'll patch this. It seems like it would have its uses.
