@@ -1,8 +1,9 @@
-[Quick Usage](#Quick%20Usage)  
-[Categories](#Categories)  
-[Annotations](#Annotations)  
-[Multiplayer Syncing](#Multiplayer%20Syncing)  
-[Multiple Config Pages](#Multiple%20Config%20Pages)
+[Quick Usage](#quick-usage)  
+[Categories](#categories)  
+[Annotations](#annotations)  
+[Multiplayer Syncing](#multiplayer-syncing)  
+[Multiple Config Pages](#multiple-config-pages)  
+[IMPORTANT NOTES](#important-notes)
 
 # Quick Usage
 
@@ -32,7 +33,7 @@ To make a category, you will need to:
 | @ConfigName | Holds the name of a config entry. | <ul><li>- [x] </li></ul> |
 | @ConfigCategory | Holds the name of a config category, and indicates to the parser that it's a category. | <ul><li>- [x] (categories)</li></ul> |
 | @MultiplayerSynced | Indicates to the parser that the field or category should be set to server-side values when joining a server. | <ul><li>- [ ] </li></ul> |
-| @Description | Holds the description of a config entry. Shown underneath the value in grey. | <ul><li>- [ ] </li></ul> |
+| @blue.endless.jankson.Comment | Holds the description of a config entry. Shown underneath the value in grey, and as comments in the JSON files themselves. | <ul><li>- [ ] </li></ul> |
 | @MaxLength | Tells the parser the maximum length of a config entry. Default is 32. | <ul><li>- [ ] </li></ul> |
 
 # Multiplayer Syncing
@@ -43,6 +44,6 @@ Just add another `@GConfig` field, and if it's in a different class from the fir
 
 # IMPORTANT NOTES
 
-- Do not modify contents of your config fields during runtime. They will get reset once the user closes the game or reopens the config GUI. There is a way to do this, but it's convoluted, so a proper way to do this is coming in a later update. This is pretty high on my list, and may come as soon as 1.1.0.
-- The config.json files are not sanitised or checked. This will be fixed in a later update once I figure out a good way to handle it. This is low on my list.
-- Servers are able to send whatever configs they want, so long as the config field on the client is MP syncable. The server doesn't even need to have the mod installed. This would require mixining into GCAPI's config export code to do so, though. I'm not sure if I'll patch this. It seems like it would have its uses.
+- Use `GCAPI.reloadConfig` to manually set config values. This is to ensure mods are notified properly and can post-process things.
+- The config.json files are not sanitised or checked when loaded. This will be fixed in a later update once I figure out a good way to handle it. This is low on my list.
+- Servers are able to send whatever configs they want, so long as the config field on the client is MP syncable. The server doesn't even need to have the mod installed. This would require emulating GCAPI's config export code to do so, though. I'm not sure if I'll patch this. It seems like it would have its uses.
