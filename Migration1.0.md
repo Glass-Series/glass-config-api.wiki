@@ -34,3 +34,6 @@ CHANGED:
 - `ConfigEntry`
     - `saveToField()V` is now used whenever saving the value stored to the config field.
     - `init(Screen,TextRenderer)V` no longer handles adding icons indicating server sync.
+- `PreConfigSavedListener` and `PostConfigLoadedListener`
+    - A new `source` parameter was added.
+    - See `EventStorage.EventSource` for more information.
