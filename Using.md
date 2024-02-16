@@ -29,18 +29,34 @@ To make a category, you will need to:
 # Annotations
 | Annotation | Description | Required |
 | -----------| ----------- | :------: |
-| @GConfig | Used by GCAPI to find your mod configs in a class. | <ul><li>- [x] </li></ul> |
-| @ConfigName | Holds the name of a config entry. | <ul><li>- [x] </li></ul> |
+| @GConfig | Used by GCAPI to find your mod configs in a class. | <ul><li>- [x] (config class fields) </li></ul> |
+| @ConfigName | Holds the name of a config entry. | <ul><li>- [x] (config fields) </li></ul> |
 | @ConfigCategory | Holds the name of a config category, and indicates to the parser that it's a category. | <ul><li>- [x] (categories)</li></ul> |
 | @MultiplayerSynced | Indicates to the parser that the field or category should be set to server-side values when joining a server. | <ul><li>- [ ] </li></ul> |
 | @blue.endless.jankson.Comment | Holds the description of a config entry. Shown underneath the value in grey, and as comments in the JSON files themselves. | <ul><li>- [ ] </li></ul> |
 | @MaxLength | Tells the parser the maximum length of a config entry. Default is 32. **!!Note that also applies to numeric field values, so by default, all floats and ints are limited to being 32 in value!!** | <ul><li>- [ ] </li></ul> |
+| @DefaultOnVanillaServer | Temporarily resets the field to the default value on joining a vanilla server. | <ul><li>- [ ] </li></ul> |
+| @ValueOnVanillaServer | Temporarily resets the field to the specified value on joining a vanilla server. You can specify `stringValue`, `integerValue`, `floatValue` and `booleanValue`. **Only one should be specified, and it should match the type of your field.** | <ul><li>- [ ] </li></ul> |
 
 # Multiplayer Syncing
 Just add `@MultiplayerSynced` to the field or categories you want synced with the server.
 
 # Multiple Config Pages
 Just add another `@GConfig` field, and if it's in a different class from the first one, add it's class to the `entrypoints` section in `fabric.mod.json` too.
+
+Buttons will be added at the top of the config page for your mod for navigating these.
+
+# Enums
+In 2.0.0, you can now use enums to create cycling config values.
+
+The catch is that you need to create your enum type, and provide a set of simple config factories.
+
+See [ExampleConfigEnum](https://github.com/calmilamsy/glass-config-api/blob/master/src/main/java/net/glasslauncher/mods/api/gcapi/impl/example/ExampleConfigEnum.java) and [ExampleConfigEnumFactories](https://github.com/calmilamsy/glass-config-api/blob/master/src/main/java/net/glasslauncher/mods/api/gcapi/impl/example/ExampleConfigEnumFactories.java) on how to do it.
+
+# Generated Configs
+In 2.0.0, you can now dynamically supply config categories and fields.
+
+Make your config category class, implement `GeneratedConfig`.
 
 # IMPORTANT NOTES
 
