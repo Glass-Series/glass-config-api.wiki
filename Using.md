@@ -32,7 +32,7 @@ To make a category, you will need to:
 | @GConfig | Used by GCAPI to find your mod configs in a class. | <ul><li>- [x] (config class fields) </li></ul> |
 | @ConfigName | Holds the name of a config entry. | <ul><li>- [x] (config fields) </li></ul> |
 | @ConfigCategory | Holds the name of a config category, and indicates to the parser that it's a category. | <ul><li>- [x] (categories)</li></ul> |
-| @MultiplayerSynced | Indicates to the parser that the field or category should be set to server-side values when joining a server. | <ul><li>- [ ] </li></ul> |
+| @MultiplayerSynced | Indicates to the parser that the field or category should be set to server-side values when joining a server. **Doesn't work on servers without GCAPI.** | <ul><li>- [ ] </li></ul> |
 | @blue.endless.jankson.Comment | Holds the description of a config entry. Shown underneath the value in grey, and as comments in the JSON files themselves. | <ul><li>- [ ] </li></ul> |
 | @MaxLength | Tells the parser the maximum length of a config entry. Default is 32. **!!Note that also applies to numeric field values, so by default, all floats and ints are limited to being 32 in value!!** | <ul><li>- [ ] </li></ul> |
 | @DefaultOnVanillaServer | Temporarily resets the field to the default value on joining a vanilla server. | <ul><li>- [ ] </li></ul> |
