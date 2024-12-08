@@ -1,4 +1,4 @@
-# This Wiki has moved to [the docs folder](https://github.com/Glass-Series/glass-config-api/blob/main/docs)!
+# This Wiki has moved to [the docs folder](https://github.com/Glass-Series/glass-config-api/blob/master/docs)!
 
 The information on this wiki is for GCAPI2, and does not reflect the featureset in GCAPI3!
 
